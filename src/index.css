@@ -1,0 +1,23 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #060b14; color: #c8dcf0; font-family: 'Courier New', monospace; overflow: hidden; }
+#root { width: 100vw; height: 100vh; }
+.maplibregl-canvas { display: block; }
+
+/* Scrollbar styling for sidebars */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.2); border-radius: 2px; }
+
+/* Change marker selected state */
+.cm-change-marker.selected {
+  filter: drop-shadow(0 0 6px #ff6b35);
+}
+
+@keyframes scanpulse {
+  0%   { transform: scale(1);  opacity: 0.75; }
+  100% { transform: scale(5);  opacity: 0; }
+}
+@keyframes fadein {
+  from { opacity: 0; transform: translateX(-50%) translateY(5px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
