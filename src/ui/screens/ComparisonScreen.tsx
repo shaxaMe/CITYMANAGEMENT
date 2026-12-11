@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useCityStore } from '../../store/useCityStore'
+import { BeforeScene, AfterScene } from './ComparisonScene3D'
 
 const DATES = ['2026-06-15', '2026-08-20', '2026-10-05', '2026-11-28']
 const CHANGES = [
@@ -10,11 +11,11 @@ const CHANGES = [
 
 export function ComparisonScreen() {
   const activeScreen = useCityStore(s => s.activeScreen)
-  if (activeScreen !== 'comparison') return null
-
   const [sel, setSel] = useState(CHANGES[0])
   const [dateBefore, setDateBefore] = useState(DATES[0])
   const [dateAfter, setDateAfter] = useState(DATES[3])
+
+  if (activeScreen !== 'comparison') return null
 
   return (
     <div style={{
@@ -45,11 +46,11 @@ export function ComparisonScreen() {
               {DATES.map(d => <option key={d} value={d}>{d}</option>)}
             </select>
           </div>
-          <div style={{ flex:1, background:'linear-gradient(135deg,#0a1520,#0d2035,#061018)', position:'relative', display:'flex', alignItems:'center', justifyContent:'center' }}>
-            <div style={{ color:'rgba(0,212,255,0.12)', fontSize:56, fontFamily:'monospace' }}>⊞</div>
-            <div style={{ position:'absolute', bottom:20, left:'50%', transform:'translateX(-50%)',
+          <div style={{ flex:1, position:'relative' }}>
+            <BeforeScene />
+            <div style={{ position:'absolute', bottom:14, left:'50%', transform:'translateX(-50%)',
               background:'rgba(6,11,20,0.9)', border:'1px solid rgba(0,212,255,0.2)',
-              padding:'6px 14px', borderRadius:4, fontSize:11, fontFamily:'monospace', color:'rgba(0,212,255,0.7)', whiteSpace:'nowrap',
+              padding:'5px 12px', borderRadius:4, fontSize:11, fontFamily:'monospace', color:'rgba(0,212,255,0.7)', whiteSpace:'nowrap', pointerEvents:'none',
             }}>Аэроснимок {dateBefore} — объект не выявлен</div>
           </div>
         </div>
@@ -61,16 +62,11 @@ export function ComparisonScreen() {
               {DATES.map(d => <option key={d} value={d}>{d}</option>)}
             </select>
           </div>
-          <div style={{ flex:1, background:'linear-gradient(135deg,#0a1520,#0d2035,#061018)', position:'relative', display:'flex', alignItems:'center', justifyContent:'center' }}>
-            <div style={{ width:80, height:60, border:'2px solid #ff6b35', background:'rgba(255,107,53,0.12)', borderRadius:2, position:'relative' }}>
-              <div style={{ position:'absolute', top:-22, left:'50%', transform:'translateX(-50%)',
-                fontSize:10, color:'#ff6b35', fontFamily:'monospace', whiteSpace:'nowrap',
-                background:'rgba(6,11,20,0.9)', padding:'2px 6px', borderRadius:2,
-              }}>▲ НОВЫЙ ОБЪЕКТ</div>
-            </div>
-            <div style={{ position:'absolute', bottom:20, left:'50%', transform:'translateX(-50%)',
+          <div style={{ flex:1, position:'relative' }}>
+            <AfterScene />
+            <div style={{ position:'absolute', bottom:14, left:'50%', transform:'translateX(-50%)',
               background:'rgba(255,107,53,0.1)', border:'1px solid rgba(255,107,53,0.4)',
-              padding:'6px 14px', borderRadius:4, fontSize:11, fontFamily:'monospace', color:'#ff8855', whiteSpace:'nowrap',
+              padding:'5px 12px', borderRadius:4, fontSize:11, fontFamily:'monospace', color:'#ff8855', whiteSpace:'nowrap', pointerEvents:'none',
             }}>⚠ Изменение выявлено — {dateAfter}</div>
           </div>
         </div>

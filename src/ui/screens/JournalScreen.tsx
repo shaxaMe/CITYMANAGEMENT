@@ -16,13 +16,13 @@ const STATUS_COLOR: Record<ChangeStatus, string> = {
 
 export function JournalScreen() {
   const activeScreen = useCityStore(s => s.activeScreen)
-  if (activeScreen !== 'journal') return null
-
   const { changes, tasks, setSelectedChangeId } = useCityStore(
     useShallow(s => ({ changes: s.changes, tasks: s.tasks, setSelectedChangeId: s.setSelectedChangeId }))
   )
   const [filter, setFilter] = useState<ChangeStatus | 'all'>('all')
   const [selId, setSelId] = useState<string | null>(null)
+
+  if (activeScreen !== 'journal') return null
 
   const list = Object.values(changes)
     .filter(c => filter === 'all' || c.status === filter)
