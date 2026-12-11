@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import * as maplibregl from 'maplibre-gl'
+
+maplibregl.setWorkerUrl('/maplibre-gl-worker.mjs')
 import { MapContext, useMap } from './MapContext'
 import { useCityStore } from '../store/useCityStore'
 import { useCinematicTour } from './hooks/useCinematicTour'
